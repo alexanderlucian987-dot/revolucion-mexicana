@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explorando la Historia 🎃</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(180deg, #2c1a0e 0%, #432818 40%, #5c3a21 100%);
+    color: #f8f0e3;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b47444' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+}
+
+header {
+    background: linear-gradient(180deg, #7a431d, #5c3a21);
+    color: #ffd89b;
+    text-align: center;
+    padding: 32px 20px;
+    border-bottom: 4px solid #9b5927;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.35);
+    position: relative;
+}
+
+header h1 {
+    font-size: 2.3em;
+    margin: 0 0 8px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+}
+
+header p {
+    margin: 0;
+    color: #f0c896;
+    font-size: 1.05em;
+}
+
+nav {
+    background-color: #4d2e1c;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    border-bottom: 3px solid #7a431d;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+nav button {
+    background: transparent;
+    color: #ffd89b;
+    border: none;
+    padding: 15px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+nav button:hover {
+    background-color: rgba(210, 120, 50, 0.25);
+    color: #ffb344;
+    border-bottom: 3px solid #e68a2e;
+}
+
+.pagina {
+    display: none;
+    max-width: 920px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #f9f3e8;
+    color: #3a2a1a;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1;
+    border: 3px solid #b47444;
+}
+
+.pagina.activa {
+    display: block;
+    animation: aparecer 0.4s ease-out;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    color: #8b4513;
+    text-align: center;
+    border-bottom: 2px solid #d2a679;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+img {
+    display: block;
+    width: 80%;
+    max-height: 340px;
+    object-fit: cover;
+    margin: 22px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: 3px solid #d2a679;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.75;
+    text-align: justify;
+    margin: 14px 0;
+}
+
+footer {
+    background-color: #3d2415;
+    color: #e0c8a8;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    border-top: 3px solid #7a431d;
+    position: relative;
+    z-index: 1;
+}
+
+/* BOTÓN DE WHATSAPP */
+.whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.whatsapp:hover {
+    background: linear-gradient(135deg, #128C7E, #075E54);
+    transform: scale(1.07);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍂 Explorando la Historia 🎃</h1>
+    <p>Conociendo nuestro pasado, entre tradiciones y recuerdos</p>
+</header>
+
+<nav>
+    <button onclick="mostrarPagina('personaje')">📖 Personaje histórico</button>
+    <button onclick="mostrarPagina('lugar')">🏛️ Lugar histórico</button>
+    <button onclick="mostrarPagina('acontecimiento')">📜 Acontecimiento</button>
+    <button onclick="mostrarPagina('sobre-mi')">👤 Sobre mí</button>
+</nav>
+
+<!-- BOTÓN DE WHATSAPP -->
+<a 
+    href="https://wa.me/5215652607738?text=Hola,%20vi%20tu%20pagina%20web"
+    class="whatsapp"
+    target="_blank">
+    💬 WhatsApp
+</a>
+
+<!-- PÁGINA 1: PERSONAJE HISTÓRICO -->
+<section id="personaje" class="pagina activa">
+
+    <h2>📖 Personaje histórico: Porfirio Díaz</h2>
+
+    <img src="https://tribunadequeretaro.com/wp-content/uploads/2023/11/porfirio_diaz.jpg" alt="Porfirio Díaz">
+
+    <p>
+    Porfirio Díaz Mori (1830-1915) fue un militar y político mexicano que gobernó México durante gran parte del periodo conocido como el Porfiriato.
+    </p>
+
+    <p>
+    Llegó al poder en 1876 mediante el Plan de Tuxtepec, cuyo lema principal era la no reelección. Sin embargo, posteriormente modificó las condiciones políticas para poder permanecer en la presidencia durante varios periodos.
+    </p>
+
+    <p>
+    Durante su gobierno impulsó la construcción de ferrocarriles, el crecimiento de la industria, la minería y la inversión extranjera. También promovió la modernización de las ciudades.
+    </p>
+
+</section>
+
+<!-- PÁGINA 2: LUGAR HISTÓRICO -->
+<section id="lugar" class="pagina">
+
+    <h2>🏛️ Lugar histórico: Palacio de Bellas Artes</h2>
+
+    <img src="https://images.openai.com/static-rsc-4/BNzDqiNeEJha3NYt3h45uLvF-T2J5tJzQ3n5Vvnju9g3hX4qeg55FNoons08QbXsdAH01bVtwV9tqa33zB7pdL2QcHoj3r3virU3Q6pZVWW8zwAlBW7Mg2byru6dUEuE7JOku8uOo_dzNayjYwwtWL6xH3zMFxooXXionxHmjzPiSDw_MAIN-XP_9TEwl6ND?purpose=fullsize" alt="Palacio de Bellas Artes">
+
+    <p>
+    El Palacio de Bellas Artes se encuentra en el Centro Histórico de la Ciudad de México.
+    </p>
+
+    <p>
+    Su construcción comenzó en 1904, durante el gobierno de Porfirio Díaz, con la intención de crear un gran teatro nacional. Sin embargo, las obras se retrasaron y el edificio fue inaugurado hasta 1934.    
+    </p>
+
+    <p>
+    Es un lugar representativo de la arquitectura y de los proyectos culturales que se impulsaron durante aquella época.
+    </p>
+
+</section>
+
+<!-- PÁGINA 3: ACONTECIMIENTO HISTÓRICO -->
+<section id="acontecimiento" class="pagina">
+
+    <h2>📜 Acontecimiento histórico: Revolución Mexicana</h2>
+
+    <img src="https://images.openai.com/static-rsc-4/acuhis8mbabIWE0EfKgUUa_qmydvE4cWMxsPiIsWUYdJ12dNcaFSGx-FjYovxgVbvO3BF1wiCsMx9btaRrPyvUV-Pq3qIGMcMdzS-uJLb1k7B0H2lkJ0btNXQPM2sGFLC_kyvWUxPUaPC0Hmf3E6ka3u2bIwzbGmv82c2jQ-_cno-B6BAIyM2w5LfNpuedlX?purpose=fullsize" alt="Revolución Mexicana">
+
+    <p>
+    La Revolución Mexicana comenzó el 20 de noviembre de 1910 como un movimiento contra el gobierno de Porfirio Díaz.
+    </p>
+
+    <p>
+    Una de sus principales causas fue el descontento de la población por la permanencia de Díaz en el poder, la falta de democracia, las desigualdades sociales y las malas condiciones laborales.
+    </p>
+
+    <p>
+    Francisco I. Madero encabezó el movimiento antirreeleccionista y llamó a levantarse en armas mediante el Plan de San Luis.  
+    </p>
+
+    <p>
+    En mayo de 1911, Porfirio Díaz renunció a la presidencia y salió del país. La Revolución continuó durante varios años y provocó importantes transformaciones políticas y sociales en México.
+    </p>
+
+</section>
+
+<!-- PÁGINA 4: SOBRE MÍ -->
+<section id="sobre-mi" class="pagina">
+
+    <h2>👤 Sobre mí</h2>
+
+    <img src="https://i.pinimg.com/originals/dc/45/4b/dc454bfa6d14d7be708133588054862d.jpg" alt="Mi fotografía">
+
+    <p><strong>📝 Mi nombre:</strong> Karla Mariana Rodríguez Meza.</p>
+
+    <p><strong>🎂 Mi edad:</strong> 16 años.</p>
+
+    <p><strong>🏫 Mi escuela:</strong> CECYTEM NEZA II.</p>
+
+    <p><strong>✨ Mis gustos:</strong> Me gusta escuchar música, aprender cosas nuevas, pasar tiempo con mis amigos y realizar actividades que me interesan.</p>
+
+    <p><strong>🎯 Mis pasatiempos:</strong> escuchar musica y escribir.</p>
+
+    <p><strong>💬 Mi descripción:</strong> Soy una persona timida y reservada, pero me gusta conocer gente nueva y aprender de ellos. Me considero una persona amable y respetuosa, siempre dispuesta a ayudar a los demás.</p>
+
+    <p><strong>🌟 Mi meta:</strong> Crear videojuegos </p>
+
+</section>
+
+<footer>
+    <p>🍂 Explorando la Historia — Construyendo el mañana con conocimiento del pasado 🎃 | © 2026</p>
+</footer>
+
+<script>
+function mostrarPagina(id) {
+    let paginas = document.querySelectorAll('.pagina');
+    paginas.forEach(function(pagina) {
+        pagina.classList.remove('activa');
+    });
+    document.getElementById(id).classList.add('activa');
+    window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
